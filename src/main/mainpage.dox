@@ -1,0 +1,32 @@
+/**
+ * @mainpage Keyple Card Calypso Crypto PKI C++ Library
+ *
+ * @section overview Overview
+ *
+ * The **Keyple Card Calypso Crypto PKI C++ Library** is a Keyple add-on that
+ * provides the cryptographic operations required by the Calypso PKI card
+ * transactions (C++ port of the Java library
+ * [keyple-card-calypso-crypto-pki-java-lib](https://github.com/eclipse-keyple/keyple-card-calypso-crypto-pki-java-lib)).
+ *
+ * @section key_features Key Features
+ *
+ * - Creation of the PCA (root) certificate from an RSA 2048-bit public key
+ * - Creation and parsing of Calypso V1 CA certificates
+ * - Parsing of Calypso V1 card certificates
+ * - Certificate signature verification and message recovery (ISO/IEC 9796-2)
+ * - Card PKI session signature verification (ECDSA secp256r1 / SHA-256)
+ * - Test mode support (test certificates)
+ *
+ * The cryptographic primitives are provided by the
+ * [Botan](https://botan.randombit.net/) library (Botan 3 by default, or
+ * Botan 2 for legacy toolchains without C++20 support), which is a private
+ * implementation detail (not exposed through the public headers, which are
+ * C++11 compliant). The ISO/IEC 9796-2 signature scheme is implemented by this
+ * library on top of these primitives.
+ *
+ * @section resources Resources
+ *
+ * - **Documentation**: [keyple.org](https://keyple.org)
+ * - **API Documentation**: [docs.keyple.org/keyple-card-calypso-crypto-pki-cpp-lib](https://docs.keyple.org/keyple-card-calypso-crypto-pki-cpp-lib)
+ * - **Examples**: [github.com/eclipse/keyple-cpp-example](https://github.com/eclipse/keyple-cpp-example)
+ */

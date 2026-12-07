@@ -1,0 +1,25 @@
+name: Build and Test code
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+
+jobs:
+  # Default build: Botan 3, which requires C++20 (only Botan and the library
+  # implementation are built as C++20, the public headers remain C++11
+  # compliant)
+  call-reusable-workflow:
+    uses: eclipse-keyple/keyple-actions/.github/workflows/reusable-conan-build-and-test.yml@main # NOSONAR - Same organization, trusted source
+    with:
+      extra_conan_args: '-s botan/*:compiler.cppstd=20'
+
+  # Legacy toolchains build: Botan 2 (C++11), the library and its unit tests
+  # being built as C++11 by CMake (the profile's cppstd is kept: MSVC has no
+  # C++11 mode)
+  call-reusable-workflow-botan2:
+    uses: eclipse-keyple/keyple-actions/.github/workflows/reusable-conan-build-and-test.yml@main # NOSONAR - Same organization, trusted source
+    with:
+      extra_conan_args: '-o &:use_botan2=True'
