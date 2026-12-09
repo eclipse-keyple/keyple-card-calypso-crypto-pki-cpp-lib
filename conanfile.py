@@ -61,6 +61,16 @@ class KeypleCardCalypsoCryptoPkiCppLibConan(ConanFile):
     def configure(self):
         if self.options.shared:
             self.options.rm_safe("fPIC")
+        # Minimized Botan build, limited to the primitives used by this
+        # library (big integers, SHA-256, ECDSA on secp256r1): much faster to
+        # build, smaller, and not exposed to compilation issues in unrelated
+        # modules (e.g. Botan 3.14.1's FFI module does not build with MSVC
+        # 19.50). The required dependencies (bigint, pubkey, ...) are resolved
+        # by Botan's configure script.
+        if self.options.use_botan2:
+            self.options["botan"].enable_modules = "ecdsa,emsa1,sha2_32"
+        else:
+            self.options["botan"].enable_modules = "ecdsa,pcurves_secp256r1,sha2_32"
 
     def set_version(self):
         cmake_lists = load(self, os.path.join(self.recipe_folder, "CMakeLists.txt"))
